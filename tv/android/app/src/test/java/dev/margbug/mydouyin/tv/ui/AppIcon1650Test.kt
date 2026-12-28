@@ -44,19 +44,19 @@ class AppIcon1650Test {
         core.stop()
     }
 
-    /** The entries a phone's and a TV's home screen show. */
-    private fun entries(): List<String> = listOf(Intent.CATEGORY_LAUNCHER, Intent.CATEGORY_LEANBACK_LAUNCHER).flatMap { category ->
+    /** The entries a phone's home screen shows (the phone build ships no TV launcher entry). */
+    private fun entries(): List<String> = listOf(Intent.CATEGORY_LAUNCHER).flatMap { category ->
         val intent = Intent(Intent.ACTION_MAIN).addCategory(category).setPackage(compose.activity.packageName)
         compose.activity.packageManager.queryIntentActivities(intent, 0).map { it.activityInfo.name.substringAfterLast('.') }
     }
 
     @Test fun aHomeScreenAlwaysHasExactlyTheChosenEntry() {
         // The name home screens know from versions before the aliases.
-        assertEquals(listOf("MainActivity", "MainActivity"), entries())
+        assertEquals(listOf("MainActivity"), entries())
         for (icon in AppIcon.entries.drop(1) + AppIcon.DOUYIN) {
             compose.runMain { vm.chooseAppIcon(icon) }
             val name = icon.component(compose.activity).className.substringAfterLast('.')
-            assertEquals(listOf(name, name), entries())
+            assertEquals(listOf(name), entries())
             assertEquals(icon, AppIcon.current(compose.activity))
         }
     }

@@ -41,7 +41,7 @@ android {
             ?: error("invalid version in mobile-version.txt: $mobileVersionText")
         val (major, minor, patch) = mobile.destructured
         versionCode = major.toInt() * 10000 + minor.toInt() * 100 + patch.toInt()
-        versionName = "$major.$minor.$patch-tv" + if (api22) "-api22" else ""
+        versionName = "$major.$minor.$patch-phone" + if (api22) "-api22" else ""
     }
 
     splits {

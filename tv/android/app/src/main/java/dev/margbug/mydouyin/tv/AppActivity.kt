@@ -61,7 +61,11 @@ import kotlinx.coroutines.launch
 class AppActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
     private val touchscreen by lazy { hasTouchscreen() }
-    private val isTv: Boolean get() = vm.showsTv
+    /**
+     * Phone build: the TV interface only shows when 设置 › 界面模式 explicitly picks TV 遥控模式 —
+     * 自动适配 no longer promotes to the TV layout on leanback devices (#898).
+     */
+    private val isTv: Boolean get() = vm.interfaceMode == InterfaceMode.TV
     private var orientation by mutableIntStateOf(Configuration.ORIENTATION_UNDEFINED)
     private var inMultiWindow by mutableStateOf(false)
 

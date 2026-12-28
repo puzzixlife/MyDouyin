@@ -20,6 +20,9 @@ import dev.margbug.mydouyin.tv.ui.designsystem.BlackHoleDarkTokens
 import dev.margbug.mydouyin.tv.ui.designsystem.LocalMyDouyinColors
 import dev.margbug.mydouyin.tv.ui.designsystem.LocalOnAccent
 import dev.margbug.mydouyin.tv.ui.designsystem.PorcelainLightTokens
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixDarkExtra
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixLightExtra
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.LocalMiuixColors
 import dev.margbug.mydouyin.tv.ui.designsystem.modeAccentFor
 import dev.margbug.mydouyin.tv.ui.designsystem.onModeAccentInkFor
 
@@ -257,6 +260,7 @@ fun MyDouyinTvTheme(
             LocalOnAccent provides onAccent,
             LocalMyDouyinColors provides tokens,
             LocalTvPalette provides palette,
+            LocalMiuixColors provides if (darkTheme) MiuixDarkExtra else MiuixLightExtra,
             content = content,
         )
     }

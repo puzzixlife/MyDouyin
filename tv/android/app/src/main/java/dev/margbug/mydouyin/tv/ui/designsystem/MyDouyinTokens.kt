@@ -12,12 +12,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.margbug.mydouyin.tv.core.Mode
 import dev.margbug.mydouyin.tv.core.ModeInfo
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixDarkTokens
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixLightTokens
 import dev.margbug.mydouyin.tv.ui.theme.parseHex
 
 /**
- * Unified MyDouyin design system tokens shared across Android Phone (Phase 1), Tablet, and
- * future Android TV (Phase 2). Grounded in ios/MyDouyin/DesignSystem/Theme.swift
- * (Porcelain Light & Black Hole Dark) with WCAG-AA ink roles and contrast-safe dual accents.
+ * Unified MyDouyin design system tokens shared across Android Phone, Tablet, and Android TV.
+ *
+ * MIUIX restyle: the Light/Dark palettes now carry the Xiaomi HyperOS (MIUIX) color system —
+ * see `ui/designsystem/miuix/MiuixTheme.kt`. The historical Porcelain / Black Hole names stay as
+ * aliases so every screen picks the MIUIX palette up through [MyDouyinColors] unchanged. Ink
+ * roles keep their WCAG-AA contrast and the dual accents stay contrast-safe.
  */
 @Immutable
 data class MyDouyinColorTokens(
@@ -45,55 +50,9 @@ data class MyDouyinColorTokens(
     val cardShadow: Color,
 )
 
-val PorcelainLightTokens = MyDouyinColorTokens(
-    isDark = false,
-    canvas = Color(0xFFF5F7FB),
-    surface = Color(0xFFFFFFFF),
-    surfaceElevated = Color(0xFFEDF1F7),
-    surfacePopover = Color(0xFFFFFFFF),
-    well = Color(0xFFE4E7EE),
-    textPrimary = Color(0xF011141E),     // rgba(17,20,30,0.94)
-    textSecondary = Color(0xB311141E),   // rgba(17,20,30,0.70) WCAG AA
-    textTertiary = Color(0x9411141E),    // rgba(17,20,30,0.58) WCAG AA
-    hairline = Color(0x140F172A),        // rgba(15,23,42,0.08)
-    hairlineStrong = Color(0x290F172A),  // rgba(15,23,42,0.16)
-    positive = Color(0xFF16A34A),
-    warning = Color(0xFFD97706),
-    danger = Color(0xFFDC2626),
-    scoreGold = Color(0xFFD97706),
-    scrim = Color(0x700F172A),
-    dockSurface = Color(0xEBFFFFFF),     // High-clarity frosted capsule light
-    dockHighlight = Color(0x140F172A),   // Option A iOS full-tab capsule highlight
-    dockBorder = Color(0x1F0F172A),
-    dockTopSpecular = Color(0xCCFFFFFF),
-    headerFrosted = Color(0xDBF5F7FB),
-    cardShadow = Color(0x170F172A),
-)
+val PorcelainLightTokens = MiuixLightTokens
 
-val BlackHoleDarkTokens = MyDouyinColorTokens(
-    isDark = true,
-    canvas = Color(0xFF000000),
-    surface = Color(0xFF15161C),
-    surfaceElevated = Color(0xFF1F2028),
-    surfacePopover = Color(0xFF1B1C23),
-    well = Color(0xFF181920),
-    textPrimary = Color(0xF0FFFFFF),     // rgba(255,255,255,0.94)
-    textSecondary = Color(0xADFFFFFF),   // rgba(255,255,255,0.68)
-    textTertiary = Color(0x8FFFFFFF),    // rgba(255,255,255,0.56)
-    hairline = Color(0x1AFFFFFF),        // rgba(255,255,255,0.10)
-    hairlineStrong = Color(0x33FFFFFF),  // rgba(255,255,255,0.20)
-    positive = Color(0xFF30D158),
-    warning = Color(0xFFFFB020),
-    danger = Color(0xFFFF453A),
-    scoreGold = Color(0xFFFBBF24),
-    scrim = Color(0xA6000000),
-    dockSurface = Color(0xCC22242C),     // Option A iOS frosted glass capsule dark
-    dockHighlight = Color(0x22FFFFFF),   // Option A full-tab translucent capsule
-    dockBorder = Color(0x2BFFFFFF),
-    dockTopSpecular = Color(0x38FFFFFF),
-    headerFrosted = Color(0xC9000000),
-    cardShadow = Color.Transparent,
-)
+val BlackHoleDarkTokens = MiuixDarkTokens
 
 /** Always-dark cinema surface tokens for Media Detail & Video Players. */
 object CinemaColors {
@@ -138,14 +97,14 @@ object PhoneTypography {
         TextStyle(fontSize = size, lineHeight = size * 1.3f, fontWeight = weight, fontFeatureSettings = "tnum")
 }
 
-/** Continuous radius scale matching iOS Theme.Radius + Android Option A dock. */
+/** MIUIX radius scale: HyperOS large-radius grouped cards, 16–20dp groups, 28dp sheets. */
 object MyDouyinRadius {
     val badge = 6.dp
-    val tile = 10.dp
-    val control = 12.dp
-    val card = 14.dp
-    val group = 16.dp
-    val sheet = 24.dp
+    val tile = 12.dp
+    val control = 14.dp
+    val card = 16.dp
+    val group = 18.dp
+    val sheet = 28.dp
     val dock = 31.dp
 }
 

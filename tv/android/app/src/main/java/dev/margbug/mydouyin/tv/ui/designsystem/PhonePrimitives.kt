@@ -111,6 +111,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixTheme
 import dev.margbug.mydouyin.tv.ui.theme.LocalAccent
 
 @Composable
@@ -128,13 +129,13 @@ fun PhoneIcon(
     )
 }
 
-/** Touch-native card surface: hairline border + soft Light elevation shadow, zero TV focus ring. */
+/** Touch-native MIUIX card surface: borderless, soft Light elevation shadow, zero TV focus ring. */
 @Composable
 fun PhoneCard(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(MyDouyinRadius.card),
     containerColor: Color = MyDouyinColors.current.surface,
-    borderColor: Color = MyDouyinColors.current.hairline,
+    borderColor: Color = Color.Transparent,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
@@ -157,13 +158,13 @@ fun PhoneCard(
             )
             .clip(shape)
             .background(containerColor)
-            .border(1.dp, borderColor, shape)
+            .then(if (borderColor != Color.Transparent) Modifier.border(1.dp, borderColor, shape) else Modifier)
             .then(clickMod),
         content = content,
     )
 }
 
-/** Circular 36dp–44dp icon button with clean hairline chrome. */
+/** MIUIX 36dp–44dp icon button: filled grey circle chrome, no outline. */
 @Composable
 fun PhoneIconButton(
     icon: ImageVector,
@@ -172,8 +173,8 @@ fun PhoneIconButton(
     modifier: Modifier = Modifier,
     size: Dp = 36.dp,
     iconSize: Dp = 18.dp,
-    containerColor: Color = MyDouyinColors.current.surface,
-    borderColor: Color = MyDouyinColors.current.hairline,
+    containerColor: Color = MyDouyinColors.current.surfaceElevated,
+    borderColor: Color = Color.Transparent,
     tint: Color = MyDouyinColors.current.textPrimary,
 ) {
     Box(
@@ -337,7 +338,7 @@ fun PhoneSecondaryButton(
     }
 }
 
-/** Native-style animated pill Switch (50x30dp) replacing tap-to-cycle plain text toggles. */
+/** MIUIX animated pill Switch (46x28dp): accent track + constant white thumb. */
 @Composable
 fun PhoneSwitch(
     checked: Boolean,
@@ -346,38 +347,27 @@ fun PhoneSwitch(
     accent: Color = LocalAccent.current,
     onAccent: Color = MyDouyinColors.onAccent,
 ) {
-    val tokens = MyDouyinColors.current
+    val miuix = MiuixTheme.colors
     val trackColor by animateColorAsState(
-        targetValue = if (checked) accent else tokens.surfaceElevated,
+        targetValue = if (checked) accent else miuix.switchOffTrack,
         animationSpec = tween(160),
         label = "switchTrack",
     )
-    val borderColor by animateColorAsState(
-        targetValue = if (checked) accent else tokens.hairlineStrong,
-        animationSpec = tween(160),
-        label = "switchBorder",
-    )
     val thumbOffset by animateDpAsState(
-        targetValue = if (checked) 23.dp else 5.dp,
+        targetValue = if (checked) 21.dp else 3.dp,
         animationSpec = tween(160),
         label = "switchThumbOffset",
     )
-    val thumbSize by animateDpAsState(
-        targetValue = if (checked) 22.dp else 16.dp,
-        animationSpec = tween(160),
-        label = "switchThumbSize",
-    )
     val thumbColor by animateColorAsState(
-        targetValue = if (checked) onAccent else tokens.textSecondary,
+        targetValue = if (checked) miuix.switchOnThumb else miuix.switchOffThumb,
         animationSpec = tween(160),
         label = "switchThumbColor",
     )
     Box(
         modifier = modifier
-            .size(width = 50.dp, height = 30.dp)
+            .size(width = 46.dp, height = 28.dp)
             .clip(CircleShape)
             .background(trackColor)
-            .border(1.5.dp, borderColor, CircleShape)
             .semantics {
                 stateDescription = if (checked) "已开启" else "已关闭"
             }
@@ -387,7 +377,7 @@ fun PhoneSwitch(
         Box(
             modifier = Modifier
                 .offset(x = thumbOffset)
-                .size(thumbSize)
+                .size(22.dp)
                 .clip(CircleShape)
                 .background(thumbColor),
         )
@@ -419,6 +409,11 @@ fun <T> PhoneSegmentedControl(
                 modifier = Modifier
                     .weight(1f)
                     .height(32.dp)
+                    .then(
+                        if (active) {
+                            Modifier.shadow(2.dp, CircleShape, ambientColor = tokens.cardShadow, spotColor = tokens.cardShadow)
+                        } else Modifier,
+                    )
                     .clip(CircleShape)
                     .background(if (active) tokens.surface else Color.Transparent)
                     .semantics { this.selected = active }
@@ -519,12 +514,8 @@ fun PhoneSearchBar(
         modifier = modifier
             .height(44.dp)
             .clip(CircleShape)
-            .background(tokens.surface)
-            .border(
-                width = if (focused) 1.5.dp else 1.dp,
-                color = if (focused) accent else tokens.hairlineStrong,
-                shape = CircleShape,
-            )
+            .background(tokens.well)
+            .then(if (focused) Modifier.border(2.dp, accent, CircleShape) else Modifier)
             .padding(start = 14.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -787,7 +778,6 @@ fun PhoneBottomSheet(
                     translationX = slide?.offset ?: 0f
                 }
                 .background(containerColor, sheetShape)
-                .border(1.dp, tokens.hairlineStrong, sheetShape)
                 .pointerInput(Unit) { detectTapGestures {} }
                 .pointerInput(Unit) {
                     awaitPointerEventScope {

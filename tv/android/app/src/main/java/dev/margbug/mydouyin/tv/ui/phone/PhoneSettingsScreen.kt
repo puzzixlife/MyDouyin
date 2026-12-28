@@ -316,7 +316,7 @@ private fun SettingsMainList(
                     style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
                     color = tokens.textPrimary,
                 )
-                Text(text = "MyDouyin · 手机端", style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = tokens.textTertiary)
+                Text(text = "MyDouyin · MIUIX 手机版", style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = tokens.textTertiary)
             }
         }
 

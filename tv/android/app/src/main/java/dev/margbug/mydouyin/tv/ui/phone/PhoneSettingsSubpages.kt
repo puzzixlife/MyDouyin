@@ -107,6 +107,9 @@ import dev.margbug.mydouyin.tv.ui.designsystem.PhoneSlider
 import dev.margbug.mydouyin.tv.ui.designsystem.PhoneSwitch
 import dev.margbug.mydouyin.tv.ui.designsystem.PhoneText
 import dev.margbug.mydouyin.tv.ui.designsystem.PhoneTypography
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixIconTile
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixTopAppBar
+import dev.margbug.mydouyin.tv.ui.designsystem.miuix.MiuixType
 import dev.margbug.mydouyin.tv.ui.fittingUiScale
 import dev.margbug.mydouyin.tv.ui.nextBiliAudioTier
 import dev.margbug.mydouyin.tv.ui.nextYouTubeQuality
@@ -546,12 +549,10 @@ private fun quantizedSliderValue(normalized: Float, min: Float, max: Float, step
     return ((snapped * 100f).roundToInt() / 100f).coerceIn(min, max)
 }
 
-/** iOS `SettingsIconBadgeView`: a 24dp monochrome glyph, no tinted badge. */
+/** MIUIX `MiuixIconTile`: a 30dp rounded accent-tinted tile with a 17dp glyph (HyperOS 设置行图标砖). */
 @Composable
 internal fun SettingsIcon(icon: ImageVector) {
-    Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
-        PhoneIcon(icon = icon, modifier = Modifier.size(20.dp), tint = MyDouyinColors.current.textPrimary.copy(alpha = 0.76f))
-    }
+    MiuixIconTile(icon)
 }
 
 @Composable
@@ -569,24 +570,24 @@ internal fun SettingsValueRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (icon != null) SettingsIcon(icon)
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            PhoneText(title, style = PhoneTypography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1)
-            if (subtitle != null) PhoneText(subtitle, style = PhoneTypography.meta, color = tokens.textSecondary, maxLines = 2)
+            PhoneText(title, style = MiuixType.rowTitle, maxLines = 1)
+            if (subtitle != null) PhoneText(subtitle, style = MiuixType.rowSubtitle, color = tokens.textSecondary, maxLines = 2)
         }
         PhoneText(
             value,
-            style = PhoneTypography.caption.copy(fontSize = 13.5.sp),
+            style = MiuixType.rowValue,
             color = valueColor,
             textAlign = TextAlign.End,
             maxLines = 1,
             modifier = Modifier.widthIn(max = if (showChevron) 156.dp else 184.dp),
         )
-        if (showChevron) PhoneIcon(icon = PhoneIcons.ChevronRight, modifier = Modifier.size(15.dp), tint = tokens.textTertiary)
+        if (showChevron) PhoneIcon(icon = PhoneIcons.ChevronRight, modifier = Modifier.size(14.dp), tint = tokens.textTertiary)
     }
 }
 
@@ -605,14 +606,14 @@ internal fun SettingsSwitchRow(
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.45f)
             .then(if (enabled) Modifier.clickable(role = Role.Switch) { onCheckedChange(!checked) } else Modifier)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (icon != null) SettingsIcon(icon)
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            PhoneText(title, style = PhoneTypography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1)
-            if (subtitle != null) PhoneText(subtitle, style = PhoneTypography.meta, color = tokens.textSecondary, maxLines = 2)
+            PhoneText(title, style = MiuixType.rowTitle, maxLines = 1)
+            if (subtitle != null) PhoneText(subtitle, style = MiuixType.rowSubtitle, color = tokens.textSecondary, maxLines = 2)
         }
         PhoneSwitch(checked = checked, onCheckedChange = { if (enabled) onCheckedChange(it) })
     }
@@ -651,18 +652,10 @@ internal fun SettingsSliderRow(
     }
 }
 
-/** A pushed page's bar: a back button and the centred title. */
+/** A pushed page's MIUIX bar: back chevron and the centred title. */
 @Composable
 internal fun SettingsSubpageHeader(title: String, onBack: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 12.dp)) {
-        PhoneIconButton(icon = PhoneIcons.ArrowLeft, contentDescription = "返回", onClick = onBack, modifier = Modifier.align(Alignment.CenterStart))
-        PhoneText(
-            title,
-            style = PhoneTypography.label.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
-            maxLines = 1,
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = 48.dp),
-        )
-    }
+    MiuixTopAppBar(title = title, onBack = onBack)
 }
 
 @Composable
